@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário de Lições do Seminário 2027</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --ink:#1d2b36;
+  --ink-soft:#4a5f6e;
+  --paper:#f2f7fa;
+  --paper-panel:#ffffff;
+  --line:#d3e4ec;
+  --teal:#007da3;
+  --teal-deep:#005f7e;
+  --gold:#2c8db0;
+  --gold-soft:#dcedf5;
+  --rust:#a4432f;
+  --rust-soft:#f8e1da;
+  --shadow: 0 1px 2px rgba(0,60,80,0.06), 0 6px 18px rgba(0,60,80,0.07);
+}
+
+*{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* ---------- header ---------- */
+.site-header{
+  background:linear-gradient(160deg, var(--teal-deep), var(--teal) 70%);
+  color:#ffffff;
+  padding:56px 0 48px;
+  border-bottom:6px solid var(--gold);
+}
+.site-header .wrap{ max-width:1120px; }
+.eyebrow{
+  margin:0 0 14px;
+  font-family:'Inter', sans-serif;
+  font-size:13px;
+  letter-spacing:0.02em;
+  color:#cfe8f1;
+  font-weight:500;
+}
+.site-header h1{
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight:600;
+  font-size:clamp(28px,5vw,40px);
+  line-height:1.18;
+  margin:0 0 18px;
+}
+.h1-accent{ color:var(--gold-soft); font-style:italic; }
+.credit{
+  margin:0 0 18px;
+  font-family:'Inter', sans-serif;
+  font-size:14px;
+  font-weight:400;
+  color:#cfe8f1;
+}
+.lede{
+  max-width:52ch;
+  font-size:16px;
+  color:#e3f1f6;
+  margin:0;
+}
+
+/* ---------- legend ---------- */
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  margin:28px 0 22px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.legend-item{ display:inline-flex; align-items:center; gap:7px; }
+.dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+.dot-prof{ background:var(--teal); }
+.dot-prep{ background:var(--gold); }
+.dot-holiday{ background:var(--rust); }
+
+/* ---------- month accordion ---------- */
+details.month{
+  background:var(--paper-panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+details.month > summary{
+  list-style:none;
+  cursor:pointer;
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  user-select:none;
+}
+details.month > summary::-webkit-details-marker{ display:none; }
+.month-name{
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight:600;
+  font-size:21px;
+  color:var(--ink);
+}
+.month-sub{
+  font-size:13px;
+  color:var(--ink-soft);
+  flex:1;
+}
+details.month > summary:hover .month-name{ color:var(--teal); }
+
+.details-btn{
+  flex:0 0 auto;
+  display:inline-block;
+  font-family:'Inter', sans-serif;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:0.02em;
+  color:#fff;
+  background:var(--teal);
+  border-radius:20px;
+  padding:8px 16px;
+  white-space:nowrap;
+  transition:background .15s ease;
+}
+details.month > summary:hover .details-btn{ background:var(--teal-deep); }
+.btn-label-open{ display:none; }
+details[open] > summary .btn-label-closed{ display:none; }
+details[open] > summary .btn-label-open{ display:inline; }
+
+.month-body{
+  border-top:1px solid var(--line);
+  padding:18px 22px 22px;
+}
+
+/* ---------- calendar table (mirrors the original PDF layout) ---------- */
+.table-scroll{
+  overflow-x:auto;
+  border:2px solid var(--ink);
+  border-radius:4px;
+}
+table.cal-table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:860px;
+  background:var(--paper-panel);
+}
+.col-aula{ width:64px; }
+.col-data{ width:78px; }
+.col-vem{ width:150px; }
+.col-prep{ width:150px; }
+.col-credit{ width:130px; }
+
+table.cal-table thead th{
+  background:#007da3;
+  color:#ffffff;
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight:700;
+  font-size:14px;
+  line-height:1.3;
+  text-align:center;
+  padding:12px 10px;
+  border:1px solid #1b2a38;
+}
+table.cal-table thead th i{
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:12px;
+  display:block;
+}
+table.cal-table thead th.th-wide{ font-size:17px; }
+
+table.cal-table td{
+  border:1px solid var(--line);
+  padding:9px 10px;
+  font-size:13px;
+  vertical-align:top;
+}
+table.cal-table tbody tr:nth-child(even){ background:#f4f9fb; }
+
+.t-aula{
+  text-align:center;
+  font-weight:700;
+  color:var(--teal-deep);
+  vertical-align:middle !important;
+}
+.t-data{
+  text-align:center;
+  font-weight:600;
+  white-space:nowrap;
+  vertical-align:middle !important;
+}
+.t-week{ display:block; font-weight:400; color:var(--ink-soft); font-size:11px; text-transform:capitalize; }
+
+.t-vem{ vertical-align:middle !important; background:#e4f2f7; }
+.t-unit-title{
+  display:block;
+  font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight:600;
+  font-size:14px;
+  color:var(--ink);
+  text-decoration:none;
+  margin-bottom:2px;
+}
+a.t-unit-title:hover{ color:var(--teal); text-decoration:underline; }
+.t-unit-range{ font-size:11.5px; color:var(--ink-soft); font-style:italic; }
+
+.t-prep, .t-prof{ display:table-cell; }
+.t-prep .chip, .t-prof .chip{ display:block; margin-bottom:6px; }
+.t-prep .chip:last-child, .t-prof .chip:last-child{ margin-bottom:0; }
+
+.t-credit-cell{
+  text-align:center;
+  vertical-align:middle !important;
+  background:var(--gold-soft);
+}
+.t-credit{
+  color:var(--gold);
+  font-weight:700;
+  font-size:12.5px;
+  text-decoration:none;
+}
+.t-credit:hover{ text-decoration:underline; }
+
+.t-row-holiday{ background:var(--rust-soft) !important; }
+.t-row-holiday .t-data{ color:var(--rust); }
+.t-prof-holiday{
+  text-align:center;
+  font-weight:700;
+  color:var(--rust);
+  letter-spacing:0.03em;
+  vertical-align:middle !important;
+}
+
+.chip{
+  display:inline-block;
+  font-size:12.5px;
+  line-height:1.35;
+  padding:5px 9px;
+  border-radius:6px;
+  text-decoration:none;
+  border:1px solid transparent;
+}
+.chip-prof{
+  background:#e6f3f8;
+  color:var(--teal-deep);
+  border-color:#b9dbe8;
+  font-weight:500;
+}
+.chip-prof:hover{ background:var(--teal); color:#fff; }
+
+.chip-prep{
+  background:transparent;
+  color:var(--gold);
+  border-color:var(--gold-soft);
+}
+.chip-prep:hover{ background:var(--gold-soft); }
+
+.chip-plain{ cursor:default; }
+.chip-plain:hover{ background:inherit; color:inherit; }
+
+/* ---------- footer ---------- */
+.site-footer{
+  margin-top:36px;
+  padding:26px 0 50px;
+  color:var(--ink-soft);
+  font-size:12.5px;
+  text-align:center;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:560px){
+  .wrap{ padding:0 16px; }
+  .site-header{ padding:40px 0 34px; }
+  details.month > summary{ padding:16px; flex-wrap:wrap; }
+  .month-sub{ flex-basis:100%; order:3; }
+  .month-body{ padding:14px 12px 18px; }
+}
+
+
+
+/* ---------- responsive: tablet ---------- */
+@media (max-width:900px){
+  .wrap{ padding:0 20px; }
+  .site-header h1{ font-size:clamp(26px,6vw,34px); }
+  table.cal-table{ min-width:760px; }
+  .col-vem, .col-prep{ width:130px; }
+  .col-credit{ width:110px; }
+}
+
+/* ---------- responsive: phones ---------- */
+@media (max-width:640px){
+  .wrap{ padding:0 14px; }
+  .site-header{ padding:32px 0 28px; border-bottom-width:5px; }
+  .eyebrow{ font-size:12px; }
+  .lede{ font-size:15px; }
+  .legend{ gap:8px 16px; font-size:12px; margin:22px 0 16px; }
+  details.month > summary{ padding:14px; }
+  .month-name{ font-size:19px; }
+
+  .table-scroll{ border:none; border-radius:0; overflow:visible; }
+  table.cal-table{ display:block; width:100%; min-width:0; background:transparent; }
+  table.cal-table thead{ display:none; }
+  table.cal-table tbody,
+  table.cal-table tr,
+  table.cal-table td{ display:block; width:100%; }
+
+  table.cal-table tr.t-row,
+  table.cal-table tbody tr.t-row:nth-child(even){
+    background:var(--paper-panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    box-shadow:var(--shadow);
+    margin:0 0 14px;
+    overflow:hidden;
+  }
+  .t-row-holiday{ background:var(--rust-soft) !important; }
+
+  table.cal-table td{
+    border:none;
+    border-bottom:1px solid var(--line);
+    padding:10px 14px;
+    text-align:left !important;
+    vertical-align:top !important;
+    white-space:normal;
+  }
+  table.cal-table td:last-child{ border-bottom:none; }
+  table.cal-table td:empty{ display:none; }
+  table.cal-table td[data-label]::before{
+    content:attr(data-label);
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .t-aula{ font-size:15px; }
+  .t-data{ font-size:14px; }
+  .t-week{ display:inline; margin-left:6px; }
+  .t-vem, .t-credit-cell{ background:#e4f2f7; }
+  .t-prof-holiday{ font-size:14px; }
+  .chip{ display:inline-block; margin:0 6px 6px 0; }
+  .t-prep .chip, .t-prof .chip{ display:inline-block; margin-bottom:6px; }
+}
+
+  /* Barra de rolagem horizontal das tabelas: mais grossa e fácil de arrastar */
+  .table-scroll{
+    scrollbar-width:auto;
+    scrollbar-color:var(--teal) #d6e8f0;
+  }
+  .table-scroll::-webkit-scrollbar{ height:16px; }
+  .table-scroll::-webkit-scrollbar-track{
+    background:#d6e8f0;
+    border-radius:999px;
+  }
+  .table-scroll::-webkit-scrollbar-thumb{
+    background:var(--teal);
+    border-radius:999px;
+    border:3px solid #d6e8f0;
+  }
+  .table-scroll::-webkit-scrollbar-thumb:hover{ background:var(--teal-deep); }
+
+
+.dot-miss{ background:#6a9a3a; }
+.chip-miss{ background:#eef6e6; color:#3d6b1f; border-color:#c4e0b0; }
+.chip-plain{ cursor:default; }
+.pdf-link{ display:inline-block; margin:18px 0 0; padding:10px 18px; border-radius:20px; background:#fff; color:var(--teal-deep); font-weight:600; font-size:14px; text-decoration:none; }
+.pdf-link:hover{ background:var(--gold-soft); }
+.meta{ margin:14px 0 0; font-size:14px; color:#e3f1f6; }
+.t-row-holiday td{ background:var(--rust-soft); }
+
+@media (min-width:641px) and (max-width:1100px){
+  table.cal-table{ min-width:0; }
+  table.cal-table thead th{ font-size:12px; padding:8px 5px; }
+  table.cal-table thead th.th-wide{ font-size:13px; }
+  table.cal-table thead th i{ font-size:10px; }
+  table.cal-table td{ padding:6px 5px; font-size:12px; }
+  .t-prep .chip, .t-prof .chip, .chip-miss{ font-size:11.5px; padding:4px 6px; }
+  .t-week{ font-size:10px; }
+  .t-unit-title{ font-size:12px; }
+  .t-credit{ font-size:11.5px; }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">Seminário Brasil &middot; 1º semestre 2027</p>
+    <h1>Calendário de Lições do Seminário</h1>
+    <p class="credit">Fonte: Calendário de Aulas 2027 oficial (1º semestre)</p>
+    <p class="lede">73 aulas, de 23 de fevereiro a 2 de julho de 2027. Clique em "Ver detalhes" para abrir a tabela de um mês.</p>
+    <p class="meta">Mínimo de aulas para aprovação: 56 (75%)</p>
+    <a class="pdf-link" href="Seminario_Calendario_de_Aulas_2027_Oficial_1%C2%BA_SEM.pdf">Abrir o calendário oficial 2027 (PDF)</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="legend">
+    <span class="legend-item"><i class="dot dot-prof"></i> Designação do Manual do Professor</span>
+    <span class="legend-item"><i class="dot dot-prep"></i> Lição de Preparação para a Vida</span>
+    <span class="legend-item"><i class="dot dot-miss"></i> Aulas de Preparação Missionária</span>
+    <span class="legend-item"><i class="dot dot-holiday"></i> Feriado nacional</span>
+  </div>
+
+    <details class="month" open>
+      <summary>
+        <span class="month-name">Fevereiro</span>
+        <span class="month-sub">23–26 de fevereiro · 4 aulas</span>
+        <span class="details-btn">
+          <span class="btn-label-closed">Ver detalhes</span>
+          <span class="btn-label-open">Ocultar detalhes</span>
+        </span>
+      </summary>
+      <div class="month-body">
+        <div class="table-scroll">
+    <table class="cal-table">
+      <thead><tr>
+<th>Aula</th><th>Data</th>
+<th>Vem, e<br>Segue-me<br><i>Preparação<br>do Aluno</i></th>
+<th>Lições de<br>Preparação<br>para a Vida<br><i>Preparação<br>do Aluno</i></th>
+<th class="th-wide">Designações Manual do Professor</th>
+<th>Aulas de Preparação<br>Missionária<br><i>1ª terça-feira<br>de cada mês</i></th>
+<th>Designações<br>de Leitura<br>para Crédito</th>
+</tr></thead>
+      <tbody>
+<tr class="t-row"><td class="t-aula" data-label="Aula">1</td><td class="t-data" data-label="Data">23&#8209;fev<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 8; Marcos 2–4; Lucas 7</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 25: Mateus 8, Lucas 7:11–17</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito" rowspan="4">Mateus 5–7</td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">2</td><td class="t-data" data-label="Data">24&#8209;fev<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 26: Marcos 2:1–12</span><span class="chip chip-prof chip-plain">Lição 27: Lucas 7:36–50</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">3</td><td class="t-data" data-label="Data">25&#8209;fev<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 206</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 206: Estudar as mensagens dos servos do Senhor</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">4</td><td class="t-data" data-label="Data">26&#8209;fev<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 207</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 207: Modelo para ensinar mensagens dos líderes da Igreja</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+      </tbody>
+    </table>
+    </div>
+      </div>
+    </details>
+
+    <details class="month">
+      <summary>
+        <span class="month-name">Março</span>
+        <span class="month-sub">2–31 de março · 17 aulas</span>
+        <span class="details-btn">
+          <span class="btn-label-closed">Ver detalhes</span>
+          <span class="btn-label-open">Ocultar detalhes</span>
+        </span>
+      </summary>
+      <div class="month-body">
+        <div class="table-scroll">
+    <table class="cal-table">
+      <thead><tr>
+<th>Aula</th><th>Data</th>
+<th>Vem, e<br>Segue-me<br><i>Preparação<br>do Aluno</i></th>
+<th>Lições de<br>Preparação<br>para a Vida<br><i>Preparação<br>do Aluno</i></th>
+<th class="th-wide">Designações Manual do Professor</th>
+<th>Aulas de Preparação<br>Missionária<br><i>1ª terça-feira<br>de cada mês</i></th>
+<th>Designações<br>de Leitura<br>para Crédito</th>
+</tr></thead>
+      <tbody>
+<tr class="t-row"><td class="t-aula" data-label="Aula">5</td><td class="t-data" data-label="Data">2&#8209;mar<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 9–10; Marcos 5; Lucas 9</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 28: Marcos 5:24–34</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária" rowspan="4"><span class="chip chip-miss chip-plain">Lição 1: Convidamos todas as pessoas a se achegarem a Cristo</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">6</td><td class="t-data" data-label="Data">3&#8209;mar<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 29: Marcos 5:21–24, 35–43</span><span class="chip chip-prof chip-plain">Lição 30: Mateus 9:36–38; 10</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">7</td><td class="t-data" data-label="Data">4&#8209;mar<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 31: Avalie seu aprendizado 2</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">8</td><td class="t-data" data-label="Data">5&#8209;mar<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 208</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 208: “Permanecer firmes em amor na proclamação da verdade”</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">9</td><td class="t-data" data-label="Data">9&#8209;mar<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 11–12; Lucas 11</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 32: Mateus 11:28–30</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito" rowspan="4">Lucas 2</td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">10</td><td class="t-data" data-label="Data">10&#8209;mar<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 33: Marcos 2:23–3:6</span><span class="chip chip-prof chip-plain">Lição 34: Lucas 11:1–13</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">11</td><td class="t-data" data-label="Data">11&#8209;mar<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 161</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 161: Fortalecer seu alicerce espiritual</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">12</td><td class="t-data" data-label="Data">12&#8209;mar<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 162</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 162: Receber revelação pessoal para minhas perguntas</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">13</td><td class="t-data" data-label="Data">16&#8209;mar<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 13; Lucas 8, 13</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 163</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 163: Agir com fé para encontrar respostas</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">14</td><td class="t-data" data-label="Data">17&#8209;mar<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 164</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 164: Examinar conceitos e perguntas do evangelho a partir de uma perspectiva eterna</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">15</td><td class="t-data" data-label="Data">18&#8209;mar<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 35: Mateus 13</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">16</td><td class="t-data" data-label="Data">19&#8209;mar<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 36: Mateus 13:3–8, 18–23</span><span class="chip chip-prof chip-plain">Lição 37: Mateus 13:24–30; 36–43</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">17</td><td class="t-data" data-label="Data">23&#8209;mar<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="3"><span class="t-unit-title">Páscoa</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 165</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 165: Recorrer a fontes divinamente atribuídas</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">18</td><td class="t-data" data-label="Data">24&#8209;mar<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição sobre a Páscoa: no manual do professor do seminário do Novo Testamento</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">19</td><td class="t-data" data-label="Data">25&#8209;mar<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Manual Vem e Segue-Me: 22 a 28 de março: “Onde está, ó inferno, a tua vitória?”</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row t-row-holiday"><td class="t-aula" data-label="Aula">Feriado</td><td class="t-data" data-label="Data">26&#8209;mar sex</td><td class="t-vem" data-label="Vem, e Segue-me"></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof t-prof-holiday" data-label="Manual do Professor">FERIADO NACIONAL</td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">20</td><td class="t-data" data-label="Data">30&#8209;mar<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="2"><span class="t-unit-title">Mateus 14; Marcos 6; João 5–6</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 205</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 205: Preparação para a conferência geral</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">21</td><td class="t-data" data-label="Data">31&#8209;mar<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 38: Mateus 14:13–21; João 6:5–14</span><span class="chip chip-prof chip-plain">Lição 39: Mateus 14:22–33</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+      </tbody>
+    </table>
+    </div>
+      </div>
+    </details>
+
+    <details class="month">
+      <summary>
+        <span class="month-name">Abril</span>
+        <span class="month-sub">1–30 de abril · 17 aulas</span>
+        <span class="details-btn">
+          <span class="btn-label-closed">Ver detalhes</span>
+          <span class="btn-label-open">Ocultar detalhes</span>
+        </span>
+      </summary>
+      <div class="month-body">
+        <div class="table-scroll">
+    <table class="cal-table">
+      <thead><tr>
+<th>Aula</th><th>Data</th>
+<th>Vem, e<br>Segue-me<br><i>Preparação<br>do Aluno</i></th>
+<th>Lições de<br>Preparação<br>para a Vida<br><i>Preparação<br>do Aluno</i></th>
+<th class="th-wide">Designações Manual do Professor</th>
+<th>Aulas de Preparação<br>Missionária<br><i>1ª terça-feira<br>de cada mês</i></th>
+<th>Designações<br>de Leitura<br>para Crédito</th>
+</tr></thead>
+      <tbody>
+<tr class="t-row"><td class="t-aula" data-label="Aula">22</td><td class="t-data" data-label="Data">1&#8209;abr<span class="t-week">quinta-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="2"><span class="t-unit-title">Mateus 14; Marcos 6; João 5–6</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 40: João 5:19, 30; 8:18–28; Mateus 11:27</span><span class="chip chip-prof chip-plain">Lição 41: João 6</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">23</td><td class="t-data" data-label="Data">2&#8209;abr<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 166</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 166: Concentrar-se em Jesus Cristo durante o estudo das escrituras</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">24</td><td class="t-data" data-label="Data">6&#8209;abr<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 15–17; Marcos 7–9</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 167</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 167: Encontrar verdades do evangelho nas escrituras</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária" rowspan="4"><span class="chip chip-miss chip-plain">Lição 3: Cumprir seu propósito missionário</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">25</td><td class="t-data" data-label="Data">7&#8209;abr<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 42: Mateus 16:13–18</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">26</td><td class="t-data" data-label="Data">8&#8209;abr<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 43: Mateus 16:18–19; 17:1–7</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">27</td><td class="t-data" data-label="Data">9&#8209;abr<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 44: Prática de domínio doutrinário 3</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">28</td><td class="t-data" data-label="Data">13&#8209;abr<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 18; Lucas 10</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 45: Mateus 18:21–35</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">29</td><td class="t-data" data-label="Data">14&#8209;abr<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 46: Lucas 10:25–37</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">30</td><td class="t-data" data-label="Data">15&#8209;abr<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 47: Avalie seu aprendizado 3</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">31</td><td class="t-data" data-label="Data">16&#8209;abr<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 168</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 168: Anotações das escrituras</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">32</td><td class="t-data" data-label="Data">20&#8209;abr<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">João 7–10</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 48: João 7</span><span class="chip chip-prof chip-plain">Lição 49: João 8</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row t-row-holiday"><td class="t-aula" data-label="Aula">Feriado</td><td class="t-data" data-label="Data">21&#8209;abr qua</td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof t-prof-holiday" data-label="Manual do Professor">FERIADO NACIONAL</td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">33</td><td class="t-data" data-label="Data">22&#8209;abr<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 50: João 9</span><span class="chip chip-prof chip-plain">Lição 51: João 10</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">34</td><td class="t-data" data-label="Data">23&#8209;abr<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 169</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 169: Ferramentas de estudo das escrituras</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">35</td><td class="t-data" data-label="Data">27&#8209;abr<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Lucas 12–17; João 11</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 52: Lucas 15, Parte 1</span><span class="chip chip-prof chip-plain">Lição 53: Lucas 15, Parte 2</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">36</td><td class="t-data" data-label="Data">28&#8209;abr<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 54: Lucas 17:11–19</span><span class="chip chip-prof chip-plain">Lição 55: João 11</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">37</td><td class="t-data" data-label="Data">29&#8209;abr<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 170</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 170: Visualizar histórias nas escrituras</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">38</td><td class="t-data" data-label="Data">30&#8209;abr<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 207</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 207: Modelo para ensinar mensagens dos líderes da Igreja</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+      </tbody>
+    </table>
+    </div>
+      </div>
+    </details>
+
+    <details class="month">
+      <summary>
+        <span class="month-name">Maio</span>
+        <span class="month-sub">4–28 de maio · 15 aulas</span>
+        <span class="details-btn">
+          <span class="btn-label-closed">Ver detalhes</span>
+          <span class="btn-label-open">Ocultar detalhes</span>
+        </span>
+      </summary>
+      <div class="month-body">
+        <div class="table-scroll">
+    <table class="cal-table">
+      <thead><tr>
+<th>Aula</th><th>Data</th>
+<th>Vem, e<br>Segue-me<br><i>Preparação<br>do Aluno</i></th>
+<th>Lições de<br>Preparação<br>para a Vida<br><i>Preparação<br>do Aluno</i></th>
+<th class="th-wide">Designações Manual do Professor</th>
+<th>Aulas de Preparação<br>Missionária<br><i>1ª terça-feira<br>de cada mês</i></th>
+<th>Designações<br>de Leitura<br>para Crédito</th>
+</tr></thead>
+      <tbody>
+<tr class="t-row"><td class="t-aula" data-label="Aula">39</td><td class="t-data" data-label="Data">4&#8209;mai<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 19–20; Marcos 10; Lucas 18</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 56: Mateus 19:1–2</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária" rowspan="4"><span class="chip chip-miss chip-plain">Lição 7: O convite para ser batizado e confirmado</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">40</td><td class="t-data" data-label="Data">5&#8209;mai<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 57: Mateus 19:16–30; Marcos 10:17–31</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">41</td><td class="t-data" data-label="Data">6&#8209;mai<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 58: Mateus 20:1–16</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">42</td><td class="t-data" data-label="Data">7&#8209;mai<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 177</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 177: Desenvolver autossuficiência à maneira do Senhor</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">43</td><td class="t-data" data-label="Data">11&#8209;mai<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 21–23; Marcos 11; Lucas 19–20; João 12</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 59: Mateus 21:1–16; João 12:12–15</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">44</td><td class="t-data" data-label="Data">12&#8209;mai<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 60: Mateus 22:34–40</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">45</td><td class="t-data" data-label="Data">13&#8209;mai<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 61: Prática de domínio doutrinário 4</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">46</td><td class="t-data" data-label="Data">14&#8209;mai<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 178</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 178: Exercer fé em Jesus Cristo para desenvolver autossuficiência</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">47</td><td class="t-data" data-label="Data">18&#8209;mai<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Joseph Smith—Mateus; Mateus 24–25; Marcos 12–13; Lucas 21</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 62: Joseph Smith—Mateus</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">48</td><td class="t-data" data-label="Data">19&#8209;mai<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 63: Mateus 25:1–13</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">49</td><td class="t-data" data-label="Data">20&#8209;mai<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 179</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 179: Administrar os recursos financeiros com sabedoria</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">50</td><td class="t-data" data-label="Data">21&#8209;mai<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 180</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 180: Prover para nós mesmos e cuidar dos necessitados</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">51</td><td class="t-data" data-label="Data">25&#8209;mai<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 26; Marcos 14; João 13</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 64: João 13</span><span class="chip chip-prof chip-plain">Lição 65: Mateus 26:26–30; Lucas 22:19–20</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">52</td><td class="t-data" data-label="Data">26&#8209;mai<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 66: Avalie seu aprendizado 4</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row t-row-holiday"><td class="t-aula" data-label="Aula">Feriado</td><td class="t-data" data-label="Data">27&#8209;mai qui</td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof t-prof-holiday" data-label="Manual do Professor">FERIADO NACIONAL</td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">53</td><td class="t-data" data-label="Data">28&#8209;mai<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 207</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 207: Modelo para ensinar mensagens dos líderes da Igreja</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+      </tbody>
+    </table>
+    </div>
+      </div>
+    </details>
+
+    <details class="month">
+      <summary>
+        <span class="month-name">Junho</span>
+        <span class="month-sub">1–30 de junho · 18 aulas</span>
+        <span class="details-btn">
+          <span class="btn-label-closed">Ver detalhes</span>
+          <span class="btn-label-open">Ocultar detalhes</span>
+        </span>
+      </summary>
+      <div class="month-body">
+        <div class="table-scroll">
+    <table class="cal-table">
+      <thead><tr>
+<th>Aula</th><th>Data</th>
+<th>Vem, e<br>Segue-me<br><i>Preparação<br>do Aluno</i></th>
+<th>Lições de<br>Preparação<br>para a Vida<br><i>Preparação<br>do Aluno</i></th>
+<th class="th-wide">Designações Manual do Professor</th>
+<th>Aulas de Preparação<br>Missionária<br><i>1ª terça-feira<br>de cada mês</i></th>
+<th>Designações<br>de Leitura<br>para Crédito</th>
+</tr></thead>
+      <tbody>
+<tr class="t-row"><td class="t-aula" data-label="Aula">54</td><td class="t-data" data-label="Data">1&#8209;jun<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="3"><span class="t-unit-title">João 14–17</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 67: João 14:15–31; Marcos 15:10–14</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária" rowspan="4"><span class="chip chip-miss chip-plain">Lição 8: Buscar o Espírito e confiar Nele</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">55</td><td class="t-data" data-label="Data">2&#8209;jun<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 68: João 14–16</span><span class="chip chip-prof chip-plain">Lição 69: João 17</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">56</td><td class="t-data" data-label="Data">3&#8209;jun<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 181</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 181: Desenvolver resiliência emocional no Senhor</span></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">57</td><td class="t-data" data-label="Data">4&#8209;jun<span class="t-week">sexta-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Lucas 22; João 18</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 182</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 182: Cuidados com nosso corpo físico</span></td><td class="t-credit-cell" data-label="Leitura para crédito" rowspan="4">Lucas 22:1–20</td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">58</td><td class="t-data" data-label="Data">8&#8209;jun<span class="t-week">terça-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 183</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 183: Desenvolver padrões de pensamentos saudáveis</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">59</td><td class="t-data" data-label="Data">9&#8209;jun<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 184</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 184: Administrar o estresse e a ansiedade</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">60</td><td class="t-data" data-label="Data">10&#8209;jun<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 70: Lucas 22:28–34; 54–61</span><span class="chip chip-prof chip-plain">Lição 71: Mateus 26:36–46; Lucas 22:39–46</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">61</td><td class="t-data" data-label="Data">11&#8209;jun<span class="t-week">sexta-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 27; Marcos 15; Lucas 23; João 19</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 72: Lucas 22:47–71; João 18:1–12, 33–38</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">62</td><td class="t-data" data-label="Data">15&#8209;jun<span class="t-week">terça-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 73: Mateus 27:27–37; Marcos 15:15–26</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">63</td><td class="t-data" data-label="Data">16&#8209;jun<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 74: Mateus 27:39–43; Lucas 23:32–37; João 19:25–27</span><span class="chip chip-prof chip-plain">Lição 75: Mateus 27:44–66; Marcos 15:15–38</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">64</td><td class="t-data" data-label="Data">17&#8209;jun<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 76: Prática de domínio doutrinário 5</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">65</td><td class="t-data" data-label="Data">18&#8209;jun<span class="t-week">sexta-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="4"><span class="t-unit-title">Mateus 28; Marcos 16; Lucas 24; João 20–21</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 185</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 185: Lidar com a tristeza e a depressão</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito" rowspan="4">João 10–21</td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">66</td><td class="t-data" data-label="Data">22&#8209;jun<span class="t-week">terça-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 77: Lucas 24:1–12, 36–48</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">67</td><td class="t-data" data-label="Data">23&#8209;jun<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 78: Mateus 28; Lucas 24; João 20</span><span class="chip chip-prof chip-plain">Lição 79: Lucas 24:13–35</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">68</td><td class="t-data" data-label="Data">24&#8209;jun<span class="t-week">quinta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 80: Avalie seu aprendizado 5</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">69</td><td class="t-data" data-label="Data">25&#8209;jun<span class="t-week">sexta-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me"></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Empex</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Empex - transmissão nacional em conjunto com a autossuficiência</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">70</td><td class="t-data" data-label="Data">29&#8209;jun<span class="t-week">terça-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="2"><span class="t-unit-title">Atos 1–5</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 81: Atos 1</span><span class="chip chip-prof chip-plain">Lição 82: Atos 2</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">71</td><td class="t-data" data-label="Data">30&#8209;jun<span class="t-week">quarta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 83: Atos 3</span><span class="chip chip-prof chip-plain">Lição 84: Atos 4–5</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+      </tbody>
+    </table>
+    </div>
+      </div>
+    </details>
+
+    <details class="month">
+      <summary>
+        <span class="month-name">Julho</span>
+        <span class="month-sub">1–2 de julho · 2 aulas</span>
+        <span class="details-btn">
+          <span class="btn-label-closed">Ver detalhes</span>
+          <span class="btn-label-open">Ocultar detalhes</span>
+        </span>
+      </summary>
+      <div class="month-body">
+        <div class="table-scroll">
+    <table class="cal-table">
+      <thead><tr>
+<th>Aula</th><th>Data</th>
+<th>Vem, e<br>Segue-me<br><i>Preparação<br>do Aluno</i></th>
+<th>Lições de<br>Preparação<br>para a Vida<br><i>Preparação<br>do Aluno</i></th>
+<th class="th-wide">Designações Manual do Professor</th>
+<th>Aulas de Preparação<br>Missionária<br><i>1ª terça-feira<br>de cada mês</i></th>
+<th>Designações<br>de Leitura<br>para Crédito</th>
+</tr></thead>
+      <tbody>
+<tr class="t-row"><td class="t-aula" data-label="Aula">72</td><td class="t-data" data-label="Data">1&#8209;jul<span class="t-week">quinta-feira</span></td><td class="t-vem" data-label="Vem, e Segue-me" rowspan="2"><span class="t-unit-title">Atos 1–5</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 186</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 186: Ser aperfeiçoado em Jesus Cristo</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+<tr class="t-row"><td class="t-aula" data-label="Aula">73</td><td class="t-data" data-label="Data">2&#8209;jul<span class="t-week">sexta-feira</span></td><td class="t-prep" data-label="Lições de Preparação para a Vida"><span class="chip chip-prep chip-plain">Lição 187</span></td><td class="t-prof" data-label="Manual do Professor"><span class="chip chip-prof chip-plain">Lição 187: Desenvolver relacionamentos saudáveis</span></td><td class="t-credit-cell" data-label="Aulas de Preparação Missionária"></td><td class="t-credit-cell" data-label="Leitura para crédito"></td></tr>
+      </tbody>
+    </table>
+    </div>
+      </div>
+    </details>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Fonte: Calendário de Aulas 2027 oficial, 1º semestre (Seminário Brasil)</p>
+  </div>
+</footer>
+</body>
+</html>
